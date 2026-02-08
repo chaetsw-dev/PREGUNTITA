@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi osita 💕</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #ff9ecf, #ff1493);
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    color: white;
+    overflow-x: hidden; /* solo bloquea lateral */
+}
+
+/* Fondo estrellas */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("https://www.transparenttextures.com/patterns/stardust.png");
+    opacity: 0.4;
+    z-index: 0;
+}
+
+/* Corazones flotando */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 18px;
+    animation: floatUp 7s linear infinite;
+    color: white;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Explosión */
+.explosion-heart {
+    position: fixed;
+    font-size: 90px;
+    animation: explode 1.2s ease-out forwards;
+    z-index: 5;
+    pointer-events: none;
+}
+
+@keyframes explode {
+    0% { transform: scale(0); opacity: 1; }
+    80% { transform: scale(2.5); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.bear {
+    font-size: 80px;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+h1 { font-size: 30px; margin: 10px 0; }
+
+.buttons {
+    position: relative;
+    height: 150px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background-color: white;
+    color: #ff1493;
+}
+
+.no {
+    background-color: #ff1493;
+    color: white;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.letter {
+    display: none;
+    margin-top: 20px;
+    background: white;
+    color: #ff1493;
+    padding: 20px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 350px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 0 20px pink;
+    font-size: 14px;
+    text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<h1>Mi osita pechocha 💕</h1>
+
+<div class="bear">🧸💕</div>
+
+<h2>¿Will you be my Valentine? 💕</h2>
+
+<div class="buttons">
+    <button class="yes" id="yesBtn">YES 💕</button>
+    <button class="no" id="noBtn">NO 😢</button>
+</div>
+
+<div class="letter" id="letter">
+
+<p>
+Yeiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii 💕<br><br>
+
+Querida osita de mi corazón, gracias por aceptar ser mi San Valentín, sé que estamos a distancia pero eso no va a impedir que pueda demostrar el amor que siento por ti. Y no solo gracias por aceptar, sino también por estar en mi vida, desde el momento que apareciste mejoraste mi vida, de verdad estoy muy agradecida con Diosito por volver a encontrarme con el amor de todas mis vidas, realmente quiero que estés siempre en mi vida, que enfrentemos todas las dificultades juntitas, ¿chi? ¿Recuerdas el osita promise? Siempre juntitas y felices saliendo adelante a pesar de todo, creo que realmente la distancia no es un problema porque te siento muy cerca, ¿sabes por qué? Porque estás muy pero muy adentro de mi corazón, estás impregnada en mis pensamientos. De cierto modo te fuiste convirtiendo en esa estrella que ilumina la oscuridad, realmente estoy muy agradecida por todo eso.<br><br>
+
+De fondo estás escuchando una canción, es realmente lo que te quiero decir, nunca dudes que te amo, porque es verdad siempre te voy a amar, no dejes de pensar ni un minuto que realmente te amo con mucha locura y pasión y espero que siempre seamos solo tú y yo.<br><br>
+
+Así que de nuevo te pregunto:<br><br>
+<strong>¿Will you be my Valentine? 💕</strong>
+</p>
+
+</div>
+
+<audio id="music" loop>
+<source src="tuyyo.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+let yesSize = 1;
+
+/* Botón NO huye */
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+/* Corazones flotando */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💕";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 7000);
+}
+setInterval(createHeart, 900);
+
+/* Explosión */
+function explodeHearts() {
+    for (let i = 0; i < 10; i++) {
+        const bigHeart = document.createElement("div");
+        bigHeart.classList.add("explosion-heart");
+        bigHeart.innerHTML = "💕";
+        bigHeart.style.left = Math.random() * 100 + "vw";
+        bigHeart.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(bigHeart);
+        setTimeout(() => { bigHeart.remove(); }, 1200);
+    }
+}
+
+/* YES */
+yesBtn.addEventListener("click", function() {
+    yesSize += 0.3;
+    yesBtn.style.transform = `scale(${yesSize})`;
+    document.getElementById("letter").style.display = "block";
+    document.getElementById("music").play();
+    explodeHearts();
+
+    /* Baja automáticamente a la carta */
+    document.getElementById("letter").scrollIntoView({ behavior: "smooth" });
+});
+
+</script>
+
+</body>
+</html>
